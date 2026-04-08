@@ -1,17 +1,49 @@
 package br.com.zenon;
 
+import br.com.zenon.fraud.models.Transaction;
+import br.com.zenon.fraud.models.TransactionCustomer;
+import br.com.zenon.fraud.models.TransactionIngestor;
+import br.com.zenon.fraud.models.TransactionType;
+
+import java.io.FileNotFoundException;
+import java.math.BigDecimal;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+
+
+
+    static void main() throws FileNotFoundException {
+
+
+
+
+//        ###########################################################################################
+        // Tarefa 2
+//        var t1 = new Transaction(1, TransactionType.PAYMENT, new BigDecimal("9839.64"),
+//                new TransactionCustomer("C1231006815", new BigDecimal("170136.0"),new BigDecimal("160296.36")),
+//                new TransactionCustomer("M1979787155", new BigDecimal("0.0"), new BigDecimal("0.0")),
+//                false, false);
+//
+//        var t2 = new Transaction(743, TransactionType.CASH_OUT, new BigDecimal("850002.52"),
+//                new TransactionCustomer("C1231006815",new BigDecimal("850002.52"), new BigDecimal("0.0")),
+//                new TransactionCustomer("C873221189",new BigDecimal("6510099.11"), new BigDecimal("7360101.63")),
+//                true, false);
+//
+//
+//        IO.println(t1);
+//        IO.println(t2);
+
+//##############################################################################
+        // Tarefa 3
+        TransactionIngestor ingestor = new TransactionIngestor();
+        String path = "zenon-fraud-detector/data/PS_20174392719_1491204439457_log.csv";
+        var transactions = ingestor.ingest(path);
+
+        for (int i = 0; i < 10; i++){
+            System.out.println(i+1 + " - " + transactions.get(i));
         }
     }
 }
